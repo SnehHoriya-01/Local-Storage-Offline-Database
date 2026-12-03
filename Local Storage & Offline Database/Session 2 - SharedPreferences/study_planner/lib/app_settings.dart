@@ -2,40 +2,34 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AppSettings extends ChangeNotifier {
-  bool _darkMode;
-  bool _loggedIn;
-  String _studentName;
+  bool darkMode;
+  bool loggedIn;
+  String studentName;
 
   AppSettings({
-    required bool darkMode,
-    required bool loggedIn,
-    required String studentName,
-  })  : _darkMode = darkMode,
-        _loggedIn = loggedIn,
-        _studentName = studentName;
-
-  bool get darkMode => _darkMode;
-  bool get loggedIn => _loggedIn;
-  String get studentName => _studentName;
+    this.darkMode = false,
+    this.loggedIn = false,
+    this.studentName = 'Student',
+  });
 
   Future<void> toggleDarkMode(bool value) async {
-    _darkMode = value;
+    darkMode = value;
     notifyListeners();
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('dark_mode', value);
   }
 
   Future<void> toggleLoggedIn() async {
-    _loggedIn = !_loggedIn;
+    loggedIn = !loggedIn;
     notifyListeners();
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool('logged_in', _loggedIn);
+    await prefs.setBool('logged_in', loggedIn);
   }
 
   Future<void> setStudentName(String name) async {
     final trimmed = name.trim();
     if (trimmed.isNotEmpty) {
-      _studentName = trimmed;
+      studentName = trimmed;
       notifyListeners();
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('student_name', trimmed);
@@ -43,9 +37,9 @@ class AppSettings extends ChangeNotifier {
   }
 
   Future<void> resetPreferences() async {
-    _darkMode = false;
-    _loggedIn = false;
-    _studentName = 'Student';
+    darkMode = false;
+    loggedIn = false;
+    studentName = 'Student';
     notifyListeners();
 
     final prefs = await SharedPreferences.getInstance();

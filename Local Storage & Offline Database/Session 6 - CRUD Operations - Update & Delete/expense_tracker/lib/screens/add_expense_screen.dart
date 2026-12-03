@@ -114,7 +114,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
               ),
               const SizedBox(height: 12),
               DropdownButtonFormField<String>(
-                value: _selectedCategory,
+                initialValue: _selectedCategory,
                 items: _categories.map((cat) {
                   return DropdownMenuItem(value: cat, child: Text(cat));
                 }).toList(),
